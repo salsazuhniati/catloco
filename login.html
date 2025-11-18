@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login CATLOCO</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <!-- Tambahan Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous" />
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(
+          135deg,
+          #667eea 0%,
+          #764ba2 50%,
+          #f093fb 100%
+        );
+        background-size: 400% 400%;
+        animation: gradientShift 8s ease infinite;
+        color: white;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        overflow-x: hidden;
+      }
+
+      @keyframes gradientShift {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      header {
+        position: absolute;
+        top: 20px;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        animation: fadeInDown 1s ease-out;
+      }
+
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .logo {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .logo:hover {
+        transform: scale(1.1);
+        box-shadow: 0 0 30px rgba(255, 255, 255, 0.8);
+      }
+
+      header h1 {
+        font-size: 2.5rem;
+        font-weight: 600;
+        margin: 0;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .login-container {
+        background: #fff;
+        padding: 30px 40px;
+        border-radius: 20px;
+        width: 350px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        animation: fadeInUp 1.5s ease-out 0.5s both;
+        margin-top: 100px; /* Adjust to make space for header */
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #333;
+      }
+      .input-box {
+        margin-bottom: 20px;
+        position: relative;
+      }
+      .input-box input {
+        width: 100%;
+        padding: 12px 10px 12px 10px;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        font-size: 14px;
+        transition: 0.3s;
+      }
+      .input-box i {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        cursor: pointer;
+        color: #666;
+      }
+      .btn {
+        width: 100%;
+        background: #764ba2;
+        border: none;
+        padding: 12px;
+        border-radius: 10px;
+        color: #fff;
+        font-weight: 600;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+        margin-bottom: 10px;
+      }
+      .btn:hover {
+        background: #5a3788;
+      }
+      .btn-secondary {
+        background: #ccc;
+        color: #333;
+      }
+      .btn-secondary:hover {
+        background: #aaa;
+      }
+      .error {
+        text-align: center;
+        color: red;
+        margin-bottom: 10px;
+        display: none;
+      }
+      .success {
+        text-align: center;
+        color: green;
+        margin-bottom: 10px;
+        display: none;
+      }
+      .register-form {
+        display: none;
+      }
+
+      /* Responsivitas */
+      @media (max-width: 768px) {
+        header h1 {
+          font-size: 2rem;
+        }
+        .login-container {
+          width: 90%;
+          padding: 20px 30px;
+        }
+        .logo {
+          width: 60px;
+          height: 60px;
+        }
+      }
+
+      /* Partikel animasi latar belakang */
+      .particles {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: -1;
+      }
+
+      .particle {
+        position: absolute;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        animation: float 6s ease-in-out infinite;
+      }
+
+      .particle:nth-child(1) {
+        width: 10px;
+        height: 10px;
+        top: 10%;
+        left: 10%;
+        animation-delay: 0s;
+      }
+      .particle:nth-child(2) {
+        width: 15px;
+        height: 15px;
+        top: 20%;
+        left: 80%;
+        animation-delay: 1s;
+      }
+      .particle:nth-child(3) {
+        width: 8px;
+        height: 8px;
+        top: 70%;
+        left: 20%;
+        animation-delay: 2s;
+      }
+      .particle:nth-child(4) {
+        width: 12px;
+        height: 12px;
+        top: 50%;
+        left: 70%;
+        animation-delay: 3s;
+      }
+      .particle:nth-child(5) {
+        width: 6px;
+        height: 6px;
+        top: 80%;
+        left: 50%;
+        animation-delay: 4s;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-20px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="particles">
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+    </div>
+
+    <header>
+      <img src="logocatlogo.jpeg" alt="Catloco Logo" class="logo" />
+      <h1>CATLOCO</h1>
+    </header>
+
+    <div class="login-container">
+      <h2 id="formTitle">Login CATLOCO</h2>
+
+      <p id="errorMessage" class="error">Email atau password salah!</p>
+      <p id="registerError" class="error">
+        Registrasi gagal! Email sudah terdaftar atau password tidak cocok.
+      </p>
+      <p id="registerSuccess" class="success">
+        Registrasi berhasil! Silakan login.
+      </p>
+
+      <div id="loginForm">
+        <div class="input-box">
+          <input type="text" id="username" placeholder="Email" />
+          <i class="fa-solid fa-user"></i>
+        </div>
+
+        <div class="input-box">
+          <input type="password" id="password" placeholder="Password" />
+          <i class="fa-solid fa-eye" id="togglePassword"></i>
+        </div>
+
+        <button class="btn" onclick="login(event)">Masuk</button>
+        <button class="btn btn-secondary" onclick="showRegister()">
+          Daftar
+        </button>
+      </div>
+
+      <div id="registerForm" class="register-form">
+        <div class="input-box">
+          <input type="email" id="regEmail" placeholder="Email" />
+          <i class="fa-solid fa-envelope"></i>
+        </div>
+
+        <div class="input-box">
+          <input type="password" id="regPassword" placeholder="Password" />
+          <i class="fa-solid fa-lock"></i>
+        </div>
+
+        <div class="input-box">
+          <input
+            type="password"
+            id="regConfirmPassword"
+            placeholder="Konfirmasi Password" />
+          <i class="fa-solid fa-lock"></i>
+        </div>
+
+        <button class="btn" onclick="register(event)">Daftar</button>
+        <button class="btn btn-secondary" onclick="showLogin()">
+          Kembali ke Login
+        </button>
+      </div>
+    </div>
+
+    <!-- Tambahan Bootstrap JS -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"></script>
+    <script>
+      // Load accounts from localStorage or use default
+      let accounts = JSON.parse(localStorage.getItem("accounts")) || [
+        { username: "admin@catloco.com", password: "admin123", role: "admin" },
+        { username: "salsa@catloco.com", password: "salsa123", role: "user" },
+      ];
+
+      // Save accounts to localStorage
+      function saveAccounts() {
+        localStorage.setItem("accounts", JSON.stringify(accounts));
+      }
+
+      // Show/Hide Password for login
+      document
+        .getElementById("togglePassword")
+        .addEventListener("click", function () {
+          const passInput = document.getElementById("password");
+          const isPassword = passInput.type === "password";
+
+          passInput.type = isPassword ? "text" : "password";
+          this.classList.toggle("fa-eye");
+          this.classList.toggle("fa-eye-slash");
+        });
+
+      // Login
+      function login(event) {
+        event.preventDefault();
+
+        const email = document.getElementById("username").value.trim();
+        const pass = document.getElementById("password").value.trim();
+
+        const user = accounts.find(
+          (acc) => acc.username === email && acc.password === pass
+        );
+
+        if (!user) {
+          document.getElementById("errorMessage").style.display = "block";
+          document.getElementById("registerSuccess").style.display = "none";
+          return;
+        }
+
+        // Simpan status login
+        localStorage.setItem("loggedIn", "true");
+        localStorage.setItem("role", user.role);
+
+        // Redirect berdasarkan role
+        if (user.role === "admin") {
+          window.location.href = "dashboard_admin.html";
+        } else {
+          window.location.href = "dashboard_user.html";
+        }
+      }
+
+      // Show Register Form
+      function showRegister() {
+        document.getElementById("loginForm").style.display = "none";
+        document.getElementById("registerForm").style.display = "block";
+        document.getElementById("formTitle").textContent = "Register CATLOCO";
+        document.getElementById("errorMessage").style.display = "none";
+        document.getElementById("registerError").style.display = "none";
+        document.getElementById("registerSuccess").style.display = "none";
+      }
+
+      // Show Login Form
+      function showLogin() {
+        document.getElementById("registerForm").style.display = "none";
+        document.getElementById("loginForm").style.display = "block";
+        document.getElementById("formTitle").textContent = "Login CATLOCO";
+        document.getElementById("errorMessage").style.display = "none";
+        document.getElementById("registerError").style.display = "none";
+        document.getElementById("registerSuccess").style.display = "none";
+      }
+
+      // Register
+      function register(event) {
+        event.preventDefault();
+
+        const email = document.getElementById("regEmail").value.trim();
+        const pass = document.getElementById("regPassword").value.trim();
+        const confirmPass = document
+          .getElementById("regConfirmPassword")
+          .value.trim();
+
+        // Validation
+        if (!email || !pass || !confirmPass) {
+          document.getElementById("registerError").textContent =
+            "Semua field harus diisi!";
+          document.getElementById("registerError").style.display = "block";
+          return;
+        }
+
+        if (pass !== confirmPass) {
+          document.getElementById("registerError").textContent =
+            "Password dan konfirmasi password tidak cocok!";
+          document.getElementById("registerError").style.display = "block";
+          return;
+        }
+
+        // Check if email already exists
+        const existingUser = accounts.find((acc) => acc.username === email);
+        if (existingUser) {
+          document.getElementById("registerError").textContent =
+            "Email sudah terdaftar!";
+          document.getElementById("registerError").style.display = "block";
+          return;
+        }
+
+        // Add new user
+        accounts.push({ username: email, password: pass, role: "user" });
+        saveAccounts();
+
+        // Show success and switch to login
+        document.getElementById("registerSuccess").style.display = "block";
+        document.getElementById("registerError").style.display = "none";
+        setTimeout(() => {
+          showLogin();
+        }, 2000);
+      }
+    </script>
+  </body>
+</html>

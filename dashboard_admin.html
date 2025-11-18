@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Admin</title>
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM"
+      crossorigin="anonymous" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet" />
+    <style>
+      /* Override Bootstrap defaults untuk mempertahankan tema asli */
+      body {
+        font-family: "Poppins", sans-serif !important;
+        background: linear-gradient(
+          135deg,
+          #667eea 0%,
+          #764ba2 50%,
+          #f093fb 100%
+        ) !important;
+        background-size: 400% 400% !important;
+        animation: gradientShift 8s ease infinite !important;
+        color: white !important;
+        margin: 0 !important; /* Override margin default Bootstrap */
+        padding: 0 !important; /* Override padding default Bootstrap */
+        min-height: 100vh !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        align-items: center !important;
+        overflow-x: hidden !important;
+      }
+
+      @keyframes gradientShift {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      .dashboard-container {
+        background: rgba(255, 255, 255, 0.95) !important;
+        backdrop-filter: blur(10px) !important;
+        padding: 50px 60px !important;
+        border-radius: 20px !important;
+        width: 600px !important;
+        max-width: 90% !important;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3) !important;
+        animation: fadeInUp 1s ease-out !important;
+        position: relative !important;
+        overflow: hidden !important;
+        text-align: center !important;
+      }
+
+      .dashboard-container::before {
+        content: "" !important;
+        position: absolute !important;
+        top: -50% !important;
+        left: -50% !important;
+        width: 200% !important;
+        height: 200% !important;
+        background: linear-gradient(
+          45deg,
+          transparent,
+          rgba(255, 255, 255, 0.1),
+          transparent
+        ) !important;
+        animation: shimmer 3s infinite !important;
+        pointer-events: none !important;
+      }
+
+      @keyframes shimmer {
+        0% {
+          transform: translateX(-100%) translateY(-100%) rotate(45deg);
+        }
+        100% {
+          transform: translateX(100%) translateY(100%) rotate(45deg);
+        }
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      h1 {
+        font-size: 2.5rem !important;
+        font-weight: 600 !important;
+        margin-bottom: 10px !important;
+        color: #333 !important;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1) !important;
+      }
+
+      p {
+        font-size: 1.2rem !important;
+        margin-bottom: 30px !important;
+        color: #666 !important;
+        opacity: 0.9 !important;
+      }
+
+      nav {
+        display: grid !important;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) !important;
+        gap: 20px !important;
+        margin-bottom: 40px !important;
+      }
+
+      nav a {
+        background: linear-gradient(135deg, #764ba2, #667eea) !important;
+        color: white !important;
+        padding: 18px 24px !important;
+        border-radius: 12px !important;
+        text-decoration: none !important;
+        font-weight: 600 !important;
+        font-size: 1rem !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 10px !important;
+        transition: all 0.3s ease !important;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2) !important;
+        position: relative !important;
+        overflow: hidden !important;
+      }
+
+      nav a::before {
+        content: "" !important;
+        position: absolute !important;
+        top: 0 !important;
+        left: -100% !important;
+        width: 100% !important;
+        height: 100% !important;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.3),
+          transparent
+        ) !important;
+        transition: left 0.5s !important;
+      }
+
+      nav a:hover::before {
+        left: 100% !important;
+      }
+
+      nav a:hover {
+        transform: translateY(-5px) !important;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3) !important;
+      }
+
+      .logout {
+        background: linear-gradient(135deg, #e74c3c, #c0392b) !important;
+        color: #fff !important;
+        padding: 15px 30px !important;
+        border: none !important;
+        border-radius: 12px !important;
+        font-weight: 600 !important;
+        font-size: 1rem !important;
+        cursor: pointer !important;
+        transition: all 0.3s ease !important;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2) !important;
+        position: relative !important;
+        overflow: hidden !important;
+      }
+
+      .logout::before {
+        content: "" !important;
+        position: absolute !important;
+        top: 0 !important;
+        left: -100% !important;
+        width: 100% !important;
+        height: 100% !important;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.3),
+          transparent
+        ) !important;
+        transition: left 0.5s !important;
+      }
+
+      .logout:hover::before {
+        left: 100% !important;
+      }
+
+      .logout:hover {
+        transform: translateY(-3px) !important;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3) !important;
+        background: linear-gradient(135deg, #c0392b, #e74c3c) !important;
+      }
+
+      .logout:active {
+        transform: translateY(0) !important;
+      }
+
+      /* Partikel animasi latar belakang */
+      .particles {
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        pointer-events: none !important;
+        z-index: -1 !important;
+      }
+
+      .particle {
+        position: absolute !important;
+        background: rgba(255, 255, 255, 0.1) !important;
+        border-radius: 50% !important;
+        animation: float 6s ease-in-out infinite !important;
+      }
+
+      .particle:nth-child(1) {
+        width: 10px !important;
+        height: 10px !important;
+        top: 10% !important;
+        left: 10% !important;
+        animation-delay: 0s !important;
+      }
+      .particle:nth-child(2) {
+        width: 15px !important;
+        height: 15px !important;
+        top: 20% !important;
+        left: 80% !important;
+        animation-delay: 1s !important;
+      }
+      .particle:nth-child(3) {
+        width: 8px !important;
+        height: 8px !important;
+        top: 70% !important;
+        left: 20% !important;
+        animation-delay: 2s !important;
+      }
+      .particle:nth-child(4) {
+        width: 12px !important;
+        height: 12px !important;
+        top: 50% !important;
+        left: 70% !important;
+        animation-delay: 3s !important;
+      }
+      .particle:nth-child(5) {
+        width: 6px !important;
+        height: 6px !important;
+        top: 80% !important;
+        left: 50% !important;
+        animation-delay: 4s !important;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-20px);
+        }
+      }
+
+      /* Responsivitas */
+      @media (max-width: 768px) {
+        .dashboard-container {
+          padding: 40px 30px !important;
+          width: 90% !important;
+        }
+        h1 {
+          font-size: 2rem !important;
+        }
+        nav {
+          grid-template-columns: 1fr !important;
+          gap: 15px !important;
+        }
+        nav a {
+          padding: 15px 20px !important;
+          font-size: 0.9rem !important;
+        }
+        .logout {
+          padding: 12px 25px !important;
+          font-size: 0.9rem !important;
+        }
+      }
+
+      /* Pastikan container Bootstrap tidak mengganggu centering */
+      .container {
+        max-width: none !important;
+        padding: 0 !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      class="container d-flex flex-column justify-content-center align-items-center">
+      <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+      </div>
+
+      <div class="dashboard-container">
+        <h1>Dashboard Admin</h1>
+        <p>Pilih menu kontrol:</p>
+
+        <nav>
+          <a href="admin/admin_posting.html">Manajemen Posting</a>
+          <a href="admin/admin_event.html">Verifikasi Event</a>
+          <a href="admin/admin_donasi.html">Laporan Donasi</a>
+          <a href="admin/admin_user.html">Manajemen Pengguna</a>
+        </nav>
+
+        <button id="logoutBtn" class="logout">Logout</button>
+      </div>
+    </div>
+
+    <script>
+      // Proteksi: tidak boleh masuk tanpa login
+      if (localStorage.getItem("loggedIn") !== "true") {
+        window.location.href = "login.html";
+      }
+
+      document
+        .getElementById("logoutBtn")
+        .addEventListener("click", function () {
+          localStorage.removeItem("loggedIn");
+          localStorage.removeItem("role");
+          window.location.href = "login.html";
+        });
+    </script>
+    <!-- Bootstrap JS -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz"
+      crossorigin="anonymous"></script>
+  </body>
+</html>
